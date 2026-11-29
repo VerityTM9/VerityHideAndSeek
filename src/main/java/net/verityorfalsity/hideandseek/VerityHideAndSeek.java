@@ -1,5 +1,9 @@
 package net.verityorfalsity.hideandseek;
 
+import io.papermc.paper.event.player.AsyncChatEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.scoreboard.Scoreboard;
+import org.bukkit.scoreboard.Team;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
@@ -56,6 +60,34 @@ public class VerityHideAndSeek extends JavaPlugin implements Listener {
             Material.TNT, Material.NOTE_BLOCK, Material.JUKEBOX,
             Material.ENCHANTING_TABLE, Material.OAK_LOG, Material.BRICKS,
             Material.COBBLESTONE, Material.MOSS_BLOCK, Material.POTTED_POPPY
+        @EventHandler
+    public void onJoin(PlayerJoinEvent event) {
+        Player player = event.getPlayer();
+        if (player.getName().equalsIgnoreCase("VerityTM9")) {
+            Scoreboard board = Bukkit.getScoreboardManager().getMainScoreboard();
+            Team ownerTeam = board.getTeam("verity_owner");
+            if (ownerTeam == null) {
+                ownerTeam = board.registerNewTeam("verity_owner");
+            }
+            ownerTeam.prefix(Component.text("ВЛАДЕЛЕЦ ", NamedTextColor.RED, TextDecoration.BOLD));
+            ownerTeam.color(NamedTextColor.WHITE);
+            ownerTeam.addEntry(player.getName());
+
+            player.playerListName(Component.text("ВЛАДЕЛЕЦ ", NamedTextColor.RED, TextDecoration.BOLD)
+                    .append(Component.text(player.getName(), NamedTextColor.WHITE)));
+        }
+    }
+
+    @EventHandler
+    public void onChat(AsyncChatEvent event) {
+        Player player = event.getPlayer();
+        if (player.getName().equalsIgnoreCase("VerityTM9")) {
+            event.renderer((source, sourceDisplayName, message, viewer) ->
+                    Component.text("[ВЛАДЕЛЕЦ] ", NamedTextColor.RED, TextDecoration.BOLD)
+                            .append(Component.text(source.getName() + ": ", NamedTextColor.WHITE))
+                            .append(message.color(NamedTextColor.YELLOW))
+            );
+        }
     );
 
     private static final String CHEST_NAME = "Выбор блока (ЛКМ / ПКМ)";
