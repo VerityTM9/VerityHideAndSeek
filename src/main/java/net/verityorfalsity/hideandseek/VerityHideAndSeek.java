@@ -60,6 +60,7 @@ public class VerityHideAndSeek extends JavaPlugin implements Listener {
             Material.TNT, Material.NOTE_BLOCK, Material.JUKEBOX,
             Material.ENCHANTING_TABLE, Material.OAK_LOG, Material.BRICKS,
             Material.COBBLESTONE, Material.MOSS_BLOCK, Material.POTTED_POPPY
+        );
         @EventHandler
     public void onJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
@@ -88,7 +89,7 @@ public class VerityHideAndSeek extends JavaPlugin implements Listener {
                             .append(message.color(NamedTextColor.YELLOW))
             );
         }
-    );
+    }
 
     private static final String CHEST_NAME = "Выбор блока (ЛКМ / ПКМ)";
     private static final String GUI_TITLE = "Выберите блок для маскировки";
