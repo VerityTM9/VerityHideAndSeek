@@ -1,0 +1,11 @@
+name: VerityHideAndSeek
+version: 1.0.0
+main: net.verityorfalsity.hideandseek.VerityHideAndSeek
+api-version: '1.21'
+author: VerityTM9
+description: Авторский режим Прятки Блоками для сервера Verity™
+commands:
+  vh:
+    description: Управление игрой Прятки Блоками
+    usage: /vh <start|stop|setlobby|sethiders|setseekers>
+    permission: verity.hideandseek.admin
